@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MikBank</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4f6ef7, #6a8cff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  background: #fff;
+  width: 360px;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #4f6ef7;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #e5e7eb;
+  color: #000;
+}
+
+.hidden { display: none; }
+.balance {
+  font-size: 24px;
+  text-align: center;
+  margin: 20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- СТАРТ -->
+  <div id="home">
+    <h1>MikBank</h1>
+    <button onclick="showLogin()">Войти</button>
+    <button class="secondary" onclick="showRegister()">Регистрация</button>
+  </div>
+
+  <!-- РЕГИСТРАЦИЯ -->
+  <div id="register" class="hidden">
+    <h2>Регистрация</h2>
+    <input id="regEmail" type="email" placeholder="Email">
+    <input id="regPass" type="password" placeholder="Пароль">
+    <button onclick="register()">Создать аккаунт</button>
+    <button class="secondary" onclick="back()">Назад</button>
+  </div>
+
+  <!-- ВХОД -->
+  <div id="login" class="hidden">
+    <h2>Вход</h2>
+    <input id="logEmail" type="email" placeholder="Email">
+    <input id="logPass" type="password" placeholder="Пароль">
+    <button onclick="login()">Войти</button>
+    <button class="secondary" onclick="back()">Назад</button>
+  </div>
+
+  <!-- КАБИНЕТ -->
+  <div id="dashboard" class="hidden">
+    <h2>Главная</h2>
+    <div class="balance">Баланс: 0 ₽</div>
+    <button onclick="logout()">Выйти</button>
+  </div>
+
+</div>
+
+<script>
+function hideAll() {
+  document.querySelectorAll('.app > div').forEach(d => d.classList.add('hidden'));
+}
+
+function back() {
+  hideAll();
+  document.getElementById('home').classList.remove('hidden');
+}
+
+function showRegister() {
+  hideAll();
+  document.getElementById('register').classList.remove('hidden');
+}
+
+function showLogin() {
+  hideAll();
+  document.getElementById('login').classList.remove('hidden');
+}
+
+function register() {
+  const email = regEmail.value;
+  const pass = regPass.value;
+
+  if (!email || !pass) {
+    alert("Заполни все поля");
+    return;
+  }
+
+  localStorage.setItem("user", JSON.stringify({
+    email,
+    pass,
+    balance: 0
+  }));
+
+  alert("Аккаунт создан");
+  back();
+}
+
+function login() {
+  const email = logEmail.value;
+  const pass = logPass.value;
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user  user.email !== email  user.pass !== pass) {
+    alert("Неверный email или пароль");
+    return;
+  }
+
+  hideAll();
+  document.getElementById('dashboard').classList.remove('hidden');
+}
+
+function logout() {
+  back();
+}
+</script>
+
+</body>
+</html>
+
